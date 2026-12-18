@@ -1,0 +1,9 @@
+{
+  "appId": "com.alexcrews.rvcstudio",
+  "appName": "RVC Studio",
+  "webDir": "www",
+  "server": {
+    "cleartext": true,
+    "androidScheme": "http"
+  }
+}
