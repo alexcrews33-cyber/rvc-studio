@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#10131b">
+    <title>RVC Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <p class="eyebrow">VOICE CONVERSION</p>
+        <h1>RVC Studio</h1>
+        <p class="subtitle">Connect your server, choose a voice, and create a conversion.</p>
+      </header>
+
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+      <section class="card" aria-labelledby="server-heading">
+        <div class="card-heading">
+          <div>
+            <p class="step-label">01 / CONNECT</p>
+            <h2 id="server-heading">Server Connection</h2>
+          </div>
+          <span id="connection-status" class="status-badge" role="status">Not connected</span>
+        </div>
+        <label for="server-url">Server URL</label>
+        <input id="server-url" type="url" inputmode="url" autocomplete="url"
+          placeholder="https://xxxx.trycloudflare.com or http://192.168.1.x:5050">
+        <button id="save-test-button" class="button button-primary" type="button">Save &amp; Test Connection</button>
+      </section>
+
+      <section class="card" aria-labelledby="model-heading">
+        <div class="card-heading">
+          <div>
+            <p class="step-label">02 / VOICE</p>
+            <h2 id="model-heading">Voice Model</h2>
+          </div>
+          <button id="refresh-models-button" class="button button-secondary" type="button">Refresh</button>
+        </div>
+        <label for="model-select">Available models</label>
+        <select id="model-select" disabled>
+          <option value="">Connect to load models</option>
+        </select>
+        <button id="load-model-button" class="button button-primary" type="button" disabled>Load Model</button>
+        <div class="upload-row">
+          <label for="model-upload">Or upload a .zip model</label>
+          <input id="model-upload" type="file" accept=".zip,application/zip,application/x-zip-compressed">
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="input-heading">
+        <div class="card-heading">
+          <div>
+            <p class="step-label">03 / SOURCE</p>
+            <h2 id="input-heading">Input Audio</h2>
+          </div>
+        </div>
+        <label for="input-audio-file">Choose an audio file</label>
+        <input id="input-audio-file" type="file" accept="audio/*">
+        <div class="record-row">
+          <span class="muted">Or record from your microphone</span>
+          <button id="record-button" class="button button-secondary" type="button">Record Mic</button>
+        </div>
+        <p id="input-audio-name" class="file-name" aria-live="polite">No audio selected</p>
+        <audio id="audio-preview" class="audio-player" controls hidden></audio>
+      </section>
+
+      <section class="card" aria-labelledby="settings-heading">
+        <div class="card-heading">
+          <div>
+            <p class="step-label">04 / TUNE</p>
+            <h2 id="settings-heading">Settings</h2>
+          </div>
+        </div>
+        <div class="range-control">
+          <label for="pitch-shift">Pitch Shift <output id="pitch-shift-value" for="pitch-shift">0</output> semitones</label>
+          <input id="pitch-shift" type="range" min="-12" max="12" step="1" value="0">
+        </div>
+        <div class="field-control">
+          <label for="pitch-method">Pitch Method</label>
+          <select id="pitch-method">
+            <option value="rmvpe">RMVPE</option>
+            <option value="harvest">Harvest</option>
+            <option value="crepe">CREPE</option>
+            <option value="pm">PM</option>
+          </select>
+        </div>
+        <div class="range-control">
+          <label for="index-rate">Index Rate <output id="index-rate-value" for="index-rate">0.75</output></label>
+          <input id="index-rate" type="range" min="0" max="1" step="0.01" value="0.75">
+        </div>
+        <div class="range-control">
+          <label for="protect">Protect <output id="protect-value" for="protect">0.33</output></label>
+          <input id="protect" type="range" min="0" max="0.5" step="0.01" value="0.33">
+        </div>
+        <div class="range-control">
+          <label for="rms-mix-rate">RMS Mix Rate <output id="rms-mix-rate-value" for="rms-mix-rate">0.25</output></label>
+          <input id="rms-mix-rate" type="range" min="0" max="1" step="0.01" value="0.25">
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="output-heading">
+        <div class="card-heading">
+          <div>
+            <p class="step-label">05 / CREATE</p>
+            <h2 id="output-heading">Output</h2>
+          </div>
+        </div>
+        <button id="convert-button" class="button button-primary button-large" type="button" disabled>Convert Voice</button>
+        <div id="progress-container" class="progress-container" hidden>
+          <div class="progress-label">
+            <span id="progress-label">Preparing conversion…</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <progress id="conversion-progress" max="100" value="0">0%</progress>
+        </div>
+        <audio id="converted-audio" class="audio-player" controls hidden></audio>
+        <button id="download-button" class="button button-secondary" type="button" disabled>Download Converted Audio (.wav)</button>
+      </section>
+      <footer>RVC Studio · Your server URL and settings stay on this device.</footer>
+    </main>
+  </body>
+</html>
